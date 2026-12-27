@@ -1,6 +1,6 @@
 # remainthankful account switcher
 
-A Firefox extension that switches between your [remainthankful.com](https://remainthankful.com) accounts. Inspired by [SCAM](https://github.com/sad/scam) for SoundCloud.
+A Firefox extension that switches between your [remainthankful.com](https://remainthankful.com) accounts.
 
 ## Use
 
@@ -36,3 +36,7 @@ Saved logins stay in your Firefox profile, unencrypted, and are only ever sent t
 ```bash
 node --test
 ```
+
+## License
+
+[MIT](LICENSE)
