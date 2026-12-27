@@ -40,10 +40,20 @@ document.addEventListener("keydown", (e) => {
 });
 
 // The site redraws its whole bar on every update, so put the button back each time.
+let signup = false; // true after "Add an account", until the site's own form has been opened
 function place() {
   if (bar.children.length && toggle.parentNode !== bar) bar.insertBefore(toggle, bar.querySelector(".menubtn"));
+  const create = signup && [...bar.children].find((b) => b.textContent === "Create account");
+  if (create) {
+    signup = false;
+    create.click();
+  }
 }
 if (bar) {
   new MutationObserver(place).observe(bar, { childList: true });
   place();
+  browser.runtime.sendMessage({ action: "takeSignup" }).then((mine) => {
+    signup = mine;
+    place();
+  });
 }

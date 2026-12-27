@@ -48,11 +48,21 @@ async function switchTo(id) {
   await Promise.all(tabs.map((t) => browser.tabs.reload(t.id)));
 }
 
-async function add() {
+let signupTab = null; // the tab that should open the site's "Create account" form once it has loaded
+
+async function add(_, sender) {
   await switchTo(null);
   const tabs = await browser.tabs.query({ url: `${SITE}/*` });
-  if (!tabs.length) await browser.tabs.create({ url: SITE });
-  else if (!tabs.some((t) => t.active)) await browser.tabs.update(tabs[0].id, { active: true });
+  const tab = tabs.find((t) => t.id === sender.tab?.id) || tabs.find((t) => t.active) || tabs[0]
+    || await browser.tabs.create({ url: SITE });
+  signupTab = tab.id;
+  await browser.tabs.update(tab.id, { active: true });
+}
+
+function takeSignup(_, sender) {
+  const mine = sender.tab?.id === signupTab;
+  if (mine) signupTab = null;
+  return mine;
 }
 
 async function forget(id) {
@@ -62,9 +72,9 @@ async function forget(id) {
 }
 
 // One at a time: a sync during a switch could save one account's cookies under another.
-const actions = { sync, switchTo, add, forget };
+const actions = { sync, switchTo, add, takeSignup, forget };
 let queue = Promise.resolve();
-browser.runtime.onMessage.addListener(({ action, id }) => {
-  queue = queue.catch(() => {}).then(() => actions[action](id));
+browser.runtime.onMessage.addListener(({ action, id }, sender) => {
+  queue = queue.catch(() => {}).then(() => actions[action](id, sender));
   return queue;
 });

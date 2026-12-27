@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "remainthankful account switcher",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Save your remainthankful.com logins and switch between them in one click.",
   "icons": { "48": "icon.svg", "96": "icon.svg" },
   "browser_action": {

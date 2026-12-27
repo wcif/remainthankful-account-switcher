@@ -5,7 +5,7 @@ A Firefox extension that switches between your [remainthankful.com](https://rema
 ## Use
 
 1. Sign in on remainthankful.com and click **rtas ▾** in the site's top bar. The account is saved automatically.
-2. Click **Add an account** and sign in with the next one, then click **rtas ▾** again to save it.
+2. Click **Add an account**. The site's "Create an account" form opens; if you already have the account, use its **Sign in** link. Then click **rtas ▾** again to save it.
 3. Click a name to switch. Open remainthankful.com tabs reload.
 
 The extension's toolbar icon shows the same list.
