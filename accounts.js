@@ -31,15 +31,28 @@ async function sync() {
   return { accounts, currentId: me.id };
 }
 
+async function setLogin(cookies) {
+  for (const c of await loginCookies()) await browser.cookies.remove(cookieKey(c));
+  for (const c of cookies) await browser.cookies.set(cookieToSet(c));
+}
+
 // Swaps in a saved login, or signs out of this browser only if `id` is null.
 async function switchTo(id) {
-  const { accounts } = await sync(); // saves the login being left; if it fails, nothing changes
-  for (const c of await loginCookies()) await browser.cookies.remove(cookieKey(c));
-  if (id) for (const c of accounts[id].cookies) await browser.cookies.set(cookieToSet(c));
-  const { currentId } = await sync();
+  const { accounts, currentId: oldId } = await sync(); // saves the login being left; if it fails, nothing changes
+  await setLogin(id ? accounts[id].cookies : []);
+  if ((await sync()).currentId !== id) {
+    await setLogin(oldId ? accounts[oldId].cookies : []);
+    throw new Error(`${accounts[id].name} was signed out by the site. Use "Add an account" to sign in again.`);
+  }
   const tabs = await browser.tabs.query({ url: `${SITE}/*` });
   await Promise.all(tabs.map((t) => browser.tabs.reload(t.id)));
-  if (currentId !== id) throw new Error(`${accounts[id].name} was signed out by the site. Sign in there again.`);
+}
+
+async function add() {
+  await switchTo(null);
+  const tabs = await browser.tabs.query({ url: `${SITE}/*` });
+  if (!tabs.length) await browser.tabs.create({ url: SITE });
+  else if (!tabs.some((t) => t.active)) await browser.tabs.update(tabs[0].id, { active: true });
 }
 
 async function forget(id) {
@@ -47,3 +60,11 @@ async function forget(id) {
   delete accounts[id];
   await browser.storage.local.set({ accounts });
 }
+
+// One at a time: a sync during a switch could save one account's cookies under another.
+const actions = { sync, switchTo, add, forget };
+let queue = Promise.resolve();
+browser.runtime.onMessage.addListener(({ action, id }) => {
+  queue = queue.catch(() => {}).then(() => actions[action](id));
+  return queue;
+});

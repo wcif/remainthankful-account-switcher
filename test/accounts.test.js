@@ -11,6 +11,7 @@ test("switching swaps the login, keeps the guest id, and reports dead logins", a
   let reloads = 0;
   const live = new Set(["alice", "bob"]);
   const browser = {
+    runtime: { onMessage: { addListener() {} } },
     cookies: {
       getAll: async () => [...jar],
       remove: async ({ name }) => { jar = jar.filter((c) => c.name !== name); },
@@ -43,8 +44,8 @@ test("switching swaps the login, keeps the guest id, and reports dead logins", a
 
   live.delete("bob");
   await assert.rejects(ctx.switchTo("u-bob"), /bob was signed out/);
-  await ctx.switchTo("u-alice");
-  assert.equal(value("sid"), "alice");
+  assert.equal(value("sid"), "alice", "a dead login must leave you on the account you had");
+  assert.equal(reloads, 2);
 
   await ctx.forget("u-bob");
   assert.deepEqual(Object.keys(stored.accounts), ["u-alice"]);

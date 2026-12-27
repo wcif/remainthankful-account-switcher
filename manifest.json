@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "remainthankful account switcher",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Save your remainthankful.com logins and switch between them in one click.",
   "icons": { "48": "icon.svg", "96": "icon.svg" },
   "browser_action": {
@@ -9,6 +9,14 @@
     "default_icon": "icon.svg",
     "default_popup": "popup.html"
   },
+  "background": { "scripts": ["accounts.js"], "persistent": false },
+  "content_scripts": [
+    {
+      "matches": ["https://remainthankful.com/*"],
+      "js": ["list.js", "page.js"],
+      "css": ["page.css"]
+    }
+  ],
   "permissions": ["cookies", "storage", "https://remainthankful.com/*"],
   "browser_specific_settings": {
     "gecko": {

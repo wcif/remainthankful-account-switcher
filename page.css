@@ -1,0 +1,6 @@
+/* Layout only. Colours and fonts come from the site's own .btn and .menu styles. */
+#rtas-menu { position: absolute; max-width: 240px; }
+#rtas-menu .rtas-row { display: flex; }
+#rtas-menu .rtas-row button:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#rtas-menu button:disabled { font-weight: bold; pointer-events: none; }
+#rtas-menu p { padding: 6px 8px; }

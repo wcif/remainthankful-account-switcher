@@ -4,9 +4,11 @@ A Firefox extension that switches between your [remainthankful.com](https://rema
 
 ## Use
 
-1. Sign in on remainthankful.com and click the extension's icon. The account is saved automatically.
-2. Click **Add an account** and sign in with the next one, then click the icon again to save it.
+1. Sign in on remainthankful.com and click **rtas ▾** in the site's top bar. The account is saved automatically.
+2. Click **Add an account** and sign in with the next one, then click **rtas ▾** again to save it.
 3. Click a name to switch. Open remainthankful.com tabs reload.
+
+The extension's toolbar icon shows the same list.
 
 Don't use the site's **Sign out** button to change accounts. It ends that login, so you would have to sign in again.
 
@@ -19,7 +21,7 @@ Don't use the site's **Sign out** button to change accounts. It ends that login,
 1. Zip the extension:
 
    ```bash
-   zip remainthankful-account-switcher.zip manifest.json icon.svg accounts.js popup.html popup.js
+   zip remainthankful-account-switcher.zip manifest.json icon.svg accounts.js list.js page.js page.css popup.html popup.js
    ```
 
 2. Upload the zip at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) and choose **On your own**.
