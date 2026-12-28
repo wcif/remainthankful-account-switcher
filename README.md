@@ -14,18 +14,17 @@ Don't use the site's **Sign out** button to change accounts. It ends that login,
 
 ## Install
 
-**To try it:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and pick `manifest.json`. Firefox removes it, and its saved accounts, when it closes.
+[![Install for Firefox](https://img.shields.io/badge/Install_for-Firefox-FF7139?style=for-the-badge&logo=firefoxbrowser&logoColor=white)](https://github.com/wcif/remainthankful-account-switcher/releases/latest)
 
-**To keep it:** Firefox only installs signed extensions permanently. Signing is free:
+Open that page in Firefox 142 or newer on a computer, click the `.xpi` file under **Assets**, then click **Add**. If the file downloads instead, drag it into a Firefox window.
 
-1. Zip the extension:
+### Try it without installing
 
-   ```bash
-   zip remainthankful-account-switcher.zip manifest.json icon.svg accounts.js list.js page.js page.css popup.html popup.js
-   ```
+1. Download this repository with **Code → Download ZIP** and unzip it.
+2. In Firefox, open `about:debugging#/runtime/this-firefox`.
+3. Click **Load Temporary Add-on** and pick `manifest.json`.
 
-2. Upload the zip at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) and choose **On your own**.
-3. Download the signed `.xpi` and open it in Firefox.
+Firefox removes it, and its saved accounts, when it closes.
 
 ## Privacy
 
