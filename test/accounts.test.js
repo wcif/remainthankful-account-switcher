@@ -11,7 +11,7 @@ test("switching swaps the login, keeps the guest id, and reports dead logins", a
   let reloads = 0;
   const live = new Set(["alice", "bob"]);
   const browser = {
-    runtime: { onMessage: { addListener() {} } },
+    runtime: { getURL: () => "moz-extension://x/", onMessage: { addListener() {} } },
     cookies: {
       getAll: async () => [...jar],
       remove: async ({ name }) => { jar = jar.filter((c) => c.name !== name); },

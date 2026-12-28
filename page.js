@@ -52,7 +52,7 @@ function place() {
 if (bar) {
   new MutationObserver(place).observe(bar, { childList: true });
   place();
-  browser.runtime.sendMessage({ action: "takeSignup" }).then((mine) => {
+  send("takeSignup").then((mine) => {
     signup = mine;
     place();
   });

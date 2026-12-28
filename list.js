@@ -1,7 +1,13 @@
+globalThis.browser ??= chrome; // Chrome, Brave and Edge
+
+async function send(action, id) {
+  const { value, error } = await browser.runtime.sendMessage({ action, id });
+  if (error) throw new Error(error);
+  return value;
+}
+
 // Fills `root` with the account list. Used by both the toolbar popup and the menu on the site.
 async function drawAccounts(root, error = "") {
-  const send = (action, id) => browser.runtime.sendMessage({ action, id });
-
   function button(text, label, action, id) {
     const b = document.createElement("button");
     b.type = "button";

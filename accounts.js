@@ -1,14 +1,17 @@
+globalThis.browser ??= chrome; // Chrome, Brave and Edge
+
 const SITE = "https://remainthankful.com";
+const FIREFOX = browser.runtime.getURL("").startsWith("moz-");
 
 // `gid` is the site's guest id, not a login, so it is never saved or swapped.
-// firstPartyDomain: null keeps this working when first-party isolation is on.
+// firstPartyDomain is Firefox-only: null keeps this working when first-party isolation is on.
 async function loginCookies() {
-  const cookies = await browser.cookies.getAll({ domain: "remainthankful.com", firstPartyDomain: null });
+  const cookies = await browser.cookies.getAll({ domain: "remainthankful.com", ...(FIREFOX && { firstPartyDomain: null }) });
   return cookies.filter((c) => c.name !== "gid");
 }
 
 function cookieKey({ domain, path, name, firstPartyDomain }) {
-  return { url: `https://${domain.replace(/^\./, "")}${path}`, name, firstPartyDomain };
+  return { url: `https://${domain.replace(/^\./, "")}${path}`, name, ...(FIREFOX && { firstPartyDomain }) };
 }
 
 function cookieToSet(c) {
@@ -74,7 +77,8 @@ async function forget(id) {
 // One at a time: a sync during a switch could save one account's cookies under another.
 const actions = { sync, switchTo, add, takeSignup, forget };
 let queue = Promise.resolve();
-browser.runtime.onMessage.addListener(({ action, id }, sender) => {
-  queue = queue.catch(() => {}).then(() => actions[action](id, sender));
-  return queue;
+browser.runtime.onMessage.addListener(({ action, id }, sender, reply) => {
+  queue = queue.then(() => actions[action](id, sender))
+    .then((value) => reply({ value }), (e) => reply({ error: e.message }));
+  return true; // keeps the channel open until reply is called
 });
